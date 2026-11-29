@@ -8,13 +8,14 @@
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="theme.css">
   <link rel="stylesheet" href="visual.css">
+  <link rel="stylesheet" href="folders.css">
 </head>
 <body>
   <header class="site-header">
     <a class="brand" href="#home" aria-label="첫 화면으로">기록의 전선<span>.</span></a>
     <nav aria-label="주 메뉴">
       <a href="#about">소개</a>
-      <a href="#categories">카테고리</a>
+      <a href="#collections">기록 폴더</a>
     </nav>
   </header>
 
@@ -23,7 +24,7 @@
       <div class="hero-copy">
         <h1 id="hero-title">배운 것을<br><em>기록으로</em> 남깁니다.</h1>
         <p class="lead">개발과 보안을 공부하며 만난 문제, 시도, 깨달음을 차곡차곡 모으는 공간입니다.</p>
-        <a class="button" href="#categories">기록 둘러보기</a>
+        <a class="button" href="#collections">기록 둘러보기</a>
       </div>
       <div class="hero-art" aria-hidden="true"><span class="art-ring ring-one"></span><span class="art-ring ring-two"></span><span class="art-core"><svg viewBox="0 0 120 120" fill="none"><path d="M60 13 99 36v48L60 107 21 84V36L60 13Z"/><path d="M60 13v94M21 36l78 48M99 36 21 84"/><circle cx="60" cy="60" r="11"/></svg></span><i class="orbit-dot dot-one"></i><i class="orbit-dot dot-two"></i><i class="orbit-dot dot-three"></i></div>
     </section>
@@ -35,7 +36,8 @@
       <div class="profile-note"><strong>자기소개를 입력해 주세요</strong><span><code>docs/index.html</code>의 소개 문구를 자신의 이야기로 바꿔 주세요.</span></div>
     </section>
 
-    <section id="categories" class="categories section-wrap">
+    <div id="collections" class="collections section-wrap">
+    <section class="categories folder-section" data-folder-template>
       <div class="section-heading"><div><h2>Knights Frontier 3</h2></div></div>
       <div class="category-grid">
         <a class="category-card" href="category.html?topic=development"><span class="card-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="m18 15-9 9 9 9m12-18 9 9-9 9M27 11l-6 26"/></svg></span><h3>개발</h3></a>
@@ -46,7 +48,9 @@
         <a class="category-card" href="category.html?topic=challenge"><span class="card-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M15 7h18v13c0 7-4 12-9 12s-9-5-9-12V7Zm0 4H7v7c0 5 3 8 9 8m17-15h8v7c0 5-3 8-9 8M24 32v7m-9 3h18"/></svg></span><h3>공모전/자격증</h3></a>
       </div>
     </section>
+    </div>
 
   </main>
+  <script src="folders.js"></script>
 </body>
 </html>
