@@ -1,6 +1,7 @@
 @media (min-width: 651px) {
   .mindmap { aspect-ratio: 1; height: auto; }
-  .mindmap .category-card { width: clamp(140px, 18vw, 190px); height: clamp(140px, 18vw, 190px); }
+  .mindmap .category-card { width: clamp(170px, 20vw, 190px); height: clamp(170px, 20vw, 190px); }
+  .mindmap .category-card h3 { font-size: clamp(1rem, 1.7vw, 1.15rem); word-break: keep-all; }
   .mindmap .category-card:nth-child(3) { left: 18.8%; top: 32%; }
   .mindmap .category-card:nth-child(4) { left: 50%; top: 14%; }
   .mindmap .category-card:nth-child(5) { left: 81.2%; top: 32%; }
