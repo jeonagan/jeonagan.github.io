@@ -1,0 +1,10 @@
+@media (min-width: 651px) {
+  .mindmap { aspect-ratio: 1; height: auto; }
+  .mindmap::before { content: ""; position: absolute; inset: 0; border: 2px solid #4b91b7; border-radius: 50%; box-shadow: 0 0 35px #3a92b626, inset 0 0 35px #3a92b61a; pointer-events: none; }
+  .mindmap .category-card:nth-child(3) { left: 23%; top: 30%; }
+  .mindmap .category-card:nth-child(4) { left: 50%; top: 18%; }
+  .mindmap .category-card:nth-child(5) { left: 77%; top: 30%; }
+  .mindmap .category-card:nth-child(6) { left: 23%; top: 70%; }
+  .mindmap .category-card:nth-child(7) { left: 50%; top: 82%; }
+  .mindmap .category-card:nth-child(8) { left: 77%; top: 70%; }
+}
