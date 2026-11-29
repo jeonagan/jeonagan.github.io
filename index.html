@@ -7,6 +7,7 @@
   <title>기록의 전선 | 개인 블로그</title>
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="mindmap.css">
 </head>
 <body>
   <header class="site-header">
@@ -20,12 +21,11 @@
   <main id="home">
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <p class="eyebrow">LEARN · BUILD · RECORD</p>
         <h1 id="hero-title">배운 것을<br><em>기록으로</em> 남깁니다.</h1>
         <p class="lead">개발과 보안을 공부하며 만난 문제, 시도, 깨달음을 차곡차곡 모으는 공간입니다.</p>
         <a class="button" href="#categories">기록 둘러보기</a>
       </div>
-      <div class="hero-art" aria-hidden="true"><span class="art-ring ring-one"></span><span class="art-ring ring-two"></span><span class="art-core">KF</span><span class="art-caption">KNIGHTS FRONTIER / FIELD NOTES</span></div>
+      <div class="hero-art" aria-hidden="true"><span class="art-ring ring-one"></span><span class="art-ring ring-two"></span><span class="art-core">Knights<br>Frontier 3</span></div>
     </section>
 
     <section id="about" class="about section-wrap">
@@ -36,18 +36,19 @@
     </section>
 
     <section id="categories" class="categories section-wrap">
-      <div class="section-heading"><div><p class="section-label">CATEGORIES</p><h2>탐색할 주제</h2></div><p>여섯 갈래의 기록을 한곳에 모읍니다.</p></div>
-      <div class="category-grid">
-        <a class="category-card" href="category.html?topic=development"><span>01 / BUILD</span><h3>개발</h3><p>만들고 개선하며 배운 것</p></a>
-        <a class="category-card" href="category.html?topic=ctf"><span>02 / SOLVE</span><h3>CTF/Wargame</h3><p>문제를 풀며 남긴 사고 과정</p></a>
-        <a class="category-card" href="category.html?topic=bounty"><span>03 / FIND</span><h3>Bug Bounty</h3><p>취약점을 탐구한 기록</p></a>
-        <a class="category-card" href="category.html?topic=writing"><span>04 / WRITE</span><h3>블로그/기술문서</h3><p>지식을 정리한 글과 문서</p></a>
-        <a class="category-card" href="category.html?topic=research"><span>05 / READ</span><h3>논문/컨퍼런스</h3><p>새로운 관점을 만난 자리</p></a>
-        <a class="category-card" href="category.html?topic=challenge"><span>06 / GROW</span><h3>공모전/자격증</h3><p>도전과 준비의 과정</p></a>
+      <div class="section-heading"><div><p class="section-label">CATEGORIES</p><h2>탐색할 주제</h2></div></div>
+      <div class="category-grid mindmap">
+        <svg class="mindmap-lines" viewBox="0 0 1000 760" preserveAspectRatio="none" aria-hidden="true"><path d="M500 380 L170 115 M500 380 L500 80 M500 380 L830 115 M500 380 L170 645 M500 380 L500 680 M500 380 L830 645" /></svg>
+        <div class="mindmap-hub" aria-label="Knights Frontier 3">Knights<br>Frontier 3</div>
+        <a class="category-card" href="category.html?topic=development"><h3>개발</h3></a>
+        <a class="category-card" href="category.html?topic=ctf"><h3>CTF/Wargame</h3></a>
+        <a class="category-card" href="category.html?topic=bounty"><h3>Bug Bounty</h3></a>
+        <a class="category-card" href="category.html?topic=writing"><h3>블로그/기술문서</h3></a>
+        <a class="category-card" href="category.html?topic=research"><h3>논문/컨퍼런스</h3></a>
+        <a class="category-card" href="category.html?topic=challenge"><h3>공모전/자격증</h3></a>
       </div>
     </section>
 
   </main>
-  <footer><span>기록의 전선 · Knights Frontier</span><span>Built with GitHub Pages</span></footer>
 </body>
 </html>
