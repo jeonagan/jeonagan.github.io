@@ -11,7 +11,17 @@ if (collection && template) {
     const section = template.cloneNode(true);
     section.removeAttribute('data-folder-template');
     section.id = folder.id;
-    section.querySelector('h2').textContent = folder.title;
+    const button = section.querySelector('.folder-tab');
+    const content = section.querySelector('.category-grid');
+    button.textContent = folder.title;
+    content.id = `${folder.id}-content`;
+    button.setAttribute('aria-controls', content.id);
+    button.addEventListener('click', () => {
+      const isOpen = button.getAttribute('aria-expanded') === 'true';
+      button.setAttribute('aria-expanded', String(!isOpen));
+      content.hidden = isOpen;
+      section.classList.toggle('is-open', !isOpen);
+    });
     section.querySelectorAll('.category-card').forEach((link) => {
       const url = new URL(link.href);
       url.searchParams.set('folder', folder.id);
