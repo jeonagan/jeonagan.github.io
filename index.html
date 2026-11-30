@@ -8,8 +8,8 @@
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="theme.css">
   <link rel="stylesheet" href="visual.css">
-  <link rel="stylesheet" href="folders.css?v=18">
-  <link rel="stylesheet" href="polish.css?v=3">
+  <link rel="stylesheet" href="folders.css?v=21">
+  <link rel="stylesheet" href="polish.css?v=4">
 </head>
 <body>
   <header class="site-header">
@@ -40,7 +40,7 @@
 
     <div id="collections" class="collections section-wrap">
     <div class="collection-intro">
-      <div><p class="section-label">THE ARCHIVE</p><h2>기록 서랍</h2><p>파일 제목을 누르면 안에 담긴 여섯 가지 기록이 펼쳐집니다.</p></div>
+      <div><p class="section-label">THE ARCHIVE</p><h2>기록 서랍</h2><p>파일 제목을 누르면 해당 파일에 담긴 카테고리가 펼쳐집니다.</p></div>
       <button class="add-folder-button" type="button" id="add-folder-button"><span aria-hidden="true">＋</span> 파일 추가</button>
     </div>
     <p class="folder-storage-note">추가한 파일은 현재 브라우저에 저장됩니다.</p>
@@ -74,22 +74,16 @@
     <dialog id="category-dialog" class="folder-dialog category-dialog" aria-labelledby="category-dialog-title">
       <form id="category-form" method="dialog">
         <div class="dialog-top"><p class="section-label" id="category-dialog-folder"></p><button type="button" class="dialog-close" id="category-dialog-close" aria-label="닫기">×</button></div>
-        <h2 id="category-dialog-title">카테고리 이름 수정</h2>
-        <div class="category-fields">
-          <label>개발<input name="development" maxlength="40" required></label>
-          <label>CTF/Wargame<input name="ctf" maxlength="40" required></label>
-          <label>Bug Bounty<input name="bounty" maxlength="40" required></label>
-          <label>블로그/기술문서<input name="writing" maxlength="40" required></label>
-          <label>논문/컨퍼런스<input name="research" maxlength="40" required></label>
-          <label>공모전/자격증<input name="challenge" maxlength="40" required></label>
-        </div>
-        <p class="dialog-note">이 파일의 카테고리 이름은 현재 브라우저에 저장됩니다.</p>
-        <div class="category-dialog-actions"><button type="button" id="category-reset">기본 이름으로</button><button class="dialog-submit" type="submit">저장하기</button></div>
+        <h2 id="category-dialog-title">카테고리 관리</h2>
+        <div class="category-fields" id="category-fields"></div>
+        <button class="category-add" type="button" id="category-add">＋ 카테고리 추가</button>
+        <p class="dialog-note">이 파일의 카테고리는 현재 브라우저에 저장됩니다.</p>
+        <div class="category-dialog-actions"><button class="dialog-submit" type="submit">저장하기</button></div>
       </form>
     </dialog>
 
   </main>
   <footer class="site-footer"><span>기록의 전선.</span><span>Learn · Build · Record</span></footer>
-  <script src="folders.js?v=18"></script>
+  <script src="folders.js?v=22"></script>
 </body>
 </html>

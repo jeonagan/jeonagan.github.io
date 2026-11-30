@@ -55,3 +55,10 @@ body{background:radial-gradient(circle at 86% 3%,#102337 0,transparent 35%),#080
 .category-dialog-actions{display:flex;justify-content:space-between;align-items:center;gap:16px}
 .category-dialog-actions>button:first-child{border:0;background:transparent;color:#a5c9dd;text-decoration:underline;text-underline-offset:4px;font:inherit;cursor:pointer}
 @media(max-width:560px){.category-fields{grid-template-columns:1fr}}
+.category-fields{grid-template-columns:1fr;max-height:45vh;overflow:auto;padding-right:4px}
+.category-row{display:flex;align-items:center;gap:10px}
+.category-row input{flex:1;min-width:0}
+.category-row button,.category-add{border:1px solid #5e91ae;border-radius:8px;background:#173d55;color:#dceff8;padding:11px 14px;font:700 .88rem Arial,"Apple SD Gothic Neo",sans-serif;cursor:pointer}
+.category-row button:hover,.category-add:hover{background:#276485}
+.category-add{align-self:flex-start;margin-top:18px}
+.category-dialog-actions{justify-content:flex-end}

@@ -10,6 +10,7 @@ const params = new URLSearchParams(location.search);
 const topicId = params.get('topic');
 const folderId = params.get('folder') || 'knights-frontier-3';
 const topic = topics[topicId];
+const category = getCategories(folderId).find(item => item.id === topicId);
 const folder = folders.find(item => item.id === folderId);
 const postKey = 'knights-frontier-posts';
 const list = document.querySelector('#post-list');
@@ -21,11 +22,11 @@ const bodyInput = document.querySelector('#post-body');
 const error = document.querySelector('#post-error');
 let editingId = null;
 
-if (topic) {
-  const categoryName = getCategoryNames(folderId)[topicId] || topic[0];
+if (category) {
+  const categoryName = category.title;
   document.title = `${categoryName} | 기록의 전선`;
   document.querySelector('#category-title').textContent = categoryName;
-  document.querySelector('#category-description').textContent = categoryName === topic[0] ? topic[1] : '자료와 기록을 모아둔 공간입니다.';
+  document.querySelector('#category-description').textContent = topic && categoryName === topic[0] ? topic[1] : '자료와 기록을 모아둔 공간입니다.';
 }
 if (folder) {
   document.querySelector('#folder-title').textContent = folder.title;
