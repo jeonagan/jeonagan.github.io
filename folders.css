@@ -23,3 +23,7 @@
 .folder-delete:hover{background:#316e8e}
 .folder-delete:focus-visible{outline:2px solid #b5e8ff;outline-offset:2px}
 @media(max-width:650px){.folder-stack .folder-section{top:calc(var(--folder-order,0)*56px)}.folder-stack .folder-tab{padding-right:54px}.folder-delete{right:8px;top:11px;width:38px;height:38px}}
+.category-edit-button{display:none;margin:27px 22px 0 auto;padding:10px 16px;border:1px solid #78b6d7;border-radius:8px;background:#1c4965;color:#ecf8fe;font:700 .88rem Arial,"Apple SD Gothic Neo",sans-serif;cursor:pointer}
+.folder-section.is-open .category-edit-button{display:block}
+.category-edit-button:hover{background:#286587}
+.category-edit-button:focus-visible{outline:2px solid #b5e8ff;outline-offset:3px}

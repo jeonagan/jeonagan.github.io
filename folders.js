@@ -13,7 +13,21 @@ function readLocalFolders() {
   }
 }
 
-const folders = [...publishedFolders, ...readLocalFolders()];
+const folders = [...readLocalFolders().reverse(), ...publishedFolders];
+const defaultCategoryNames = {
+  development: '개발', ctf: 'CTF/Wargame', bounty: 'Bug Bounty',
+  writing: '블로그/기술문서', research: '논문/컨퍼런스', challenge: '공모전/자격증',
+};
+const categoryNameKey = 'knights-frontier-category-names';
+function readCategoryNames() {
+  try {
+    const value = JSON.parse(localStorage.getItem(categoryNameKey) || '{}');
+    return value && typeof value === 'object' && !Array.isArray(value) ? value : {};
+  } catch { return {}; }
+}
+function getCategoryNames(folderId) {
+  return { ...defaultCategoryNames, ...(readCategoryNames()[folderId] || {}) };
+}
 const collection = document.querySelector('#collections');
 const stack = document.querySelector('#folder-stack');
 const template = document.querySelector('[data-folder-template]');
@@ -62,7 +76,15 @@ function renderFolder(folder) {
     const url = new URL(link.href);
     url.searchParams.set('folder', folder.id);
     link.href = url.pathname + url.search;
+    const topic = url.searchParams.get('topic');
+    link.querySelector('h3').textContent = getCategoryNames(folder.id)[topic] || link.querySelector('h3').textContent;
   });
+  const editCategories = document.createElement('button');
+  editCategories.className = 'category-edit-button';
+  editCategories.type = 'button';
+  editCategories.textContent = '카테고리 이름 수정';
+  editCategories.addEventListener('click', () => openCategoryEditor(folder, section));
+  section.querySelector('.folder-body').append(editCategories);
   if (folder.id.startsWith('local-')) {
     const remove = document.createElement('button');
     remove.className = 'folder-delete';
@@ -77,6 +99,9 @@ function renderFolder(folder) {
         localStorage.setItem(localFolderKey, JSON.stringify(folders.filter(item => item.id.startsWith('local-') && item.id !== folder.id)));
         const posts = JSON.parse(localStorage.getItem('knights-frontier-posts') || '[]');
         localStorage.setItem('knights-frontier-posts', JSON.stringify(Array.isArray(posts) ? posts.filter(post => post.folder !== folder.id) : []));
+        const categoryNames = readCategoryNames();
+        delete categoryNames[folder.id];
+        localStorage.setItem(categoryNameKey, JSON.stringify(categoryNames));
         folders.splice(index, 1);
         section.remove();
         layoutStack();
@@ -126,10 +151,42 @@ if (collection && stack && template) {
     }
     folders.push(folder);
     const section = renderFolder(folder);
-    stack.append(section);
+    stack.prepend(section);
     layoutStack();
     dialog.close();
     section.querySelector('.folder-tab').focus();
-    section.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    stack.scrollIntoView({ block: 'center', behavior: 'smooth' });
   });
+  document.querySelector('#category-dialog-close').addEventListener('click', () => document.querySelector('#category-dialog').close());
+}
+
+function openCategoryEditor(folder, section) {
+  const dialog = document.querySelector('#category-dialog');
+  const form = document.querySelector('#category-form');
+  const names = getCategoryNames(folder.id);
+  document.querySelector('#category-dialog-folder').textContent = folder.title;
+  Object.keys(defaultCategoryNames).forEach(topic => { form.elements[topic].value = names[topic]; });
+  dialog.showModal();
+  form.onsubmit = event => {
+    event.preventDefault();
+    const updated = {};
+    for (const topic of Object.keys(defaultCategoryNames)) {
+      const value = form.elements[topic].value.trim();
+      if (!value) return;
+      updated[topic] = value;
+    }
+    try {
+      const all = readCategoryNames();
+      all[folder.id] = updated;
+      localStorage.setItem(categoryNameKey, JSON.stringify(all));
+      section.querySelectorAll('.category-card').forEach(link => {
+        const topic = new URL(link.href).searchParams.get('topic');
+        link.querySelector('h3').textContent = updated[topic];
+      });
+      dialog.close();
+    } catch { alert('카테고리 이름을 저장하지 못했습니다.'); }
+  };
+  document.querySelector('#category-reset').onclick = () => {
+    Object.keys(defaultCategoryNames).forEach(topic => { form.elements[topic].value = defaultCategoryNames[topic]; });
+  };
 }

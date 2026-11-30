@@ -22,9 +22,10 @@ const error = document.querySelector('#post-error');
 let editingId = null;
 
 if (topic) {
-  document.title = `${topic[0]} | 기록의 전선`;
-  document.querySelector('#category-title').textContent = topic[0];
-  document.querySelector('#category-description').textContent = topic[1];
+  const categoryName = getCategoryNames(folderId)[topicId] || topic[0];
+  document.title = `${categoryName} | 기록의 전선`;
+  document.querySelector('#category-title').textContent = categoryName;
+  document.querySelector('#category-description').textContent = categoryName === topic[0] ? topic[1] : '자료와 기록을 모아둔 공간입니다.';
 }
 if (folder) {
   document.querySelector('#folder-title').textContent = folder.title;
