@@ -15,7 +15,25 @@ function readLocalFolders() {
 
 const folders = [...publishedFolders, ...readLocalFolders()];
 const collection = document.querySelector('#collections');
+const stack = document.querySelector('#folder-stack');
 const template = document.querySelector('[data-folder-template]');
+
+function layoutStack() {
+  if (!stack) return;
+  const sections = [...stack.querySelectorAll('.folder-section')];
+  sections.forEach((section, index) => {
+    section.style.setProperty('--folder-order', index);
+    section.style.zIndex = index + 1;
+  });
+  const front = sections.at(-1);
+  const step = matchMedia('(max-width:650px)').matches ? 56 : 64;
+  stack.style.height = front ? `${(sections.length - 1) * step + front.offsetHeight}px` : '0px';
+}
+
+function bringToFront(section) {
+  stack.append(section);
+  layoutStack();
+}
 
 function renderFolder(folder) {
   const section = template.cloneNode(true);
@@ -27,10 +45,18 @@ function renderFolder(folder) {
   content.id = `${folder.id}-content`;
   button.setAttribute('aria-controls', content.id);
   button.addEventListener('click', () => {
+    bringToFront(section);
     const isOpen = button.getAttribute('aria-expanded') === 'true';
+    stack.querySelectorAll('.folder-section').forEach(other => {
+      if (other === section) return;
+      other.classList.remove('is-open');
+      other.querySelector('.folder-tab').setAttribute('aria-expanded', 'false');
+      other.querySelector('.category-grid').hidden = true;
+    });
     button.setAttribute('aria-expanded', String(!isOpen));
     content.hidden = isOpen;
     section.classList.toggle('is-open', !isOpen);
+    layoutStack();
   });
   section.querySelectorAll('.category-card').forEach(link => {
     const url = new URL(link.href);
@@ -39,29 +65,36 @@ function renderFolder(folder) {
   });
   if (folder.id.startsWith('local-')) {
     const remove = document.createElement('button');
-    remove.className = 'folder-remove';
+    remove.className = 'folder-delete';
     remove.type = 'button';
-    remove.textContent = '이 브라우저에서 파일 삭제';
+    remove.textContent = '×';
+    remove.setAttribute('aria-label', `${folder.title} 삭제`);
     remove.addEventListener('click', () => {
       const index = folders.findIndex(item => item.id === folder.id);
       if (index < 0) return;
+      if (!confirm(`“${folder.title}” 파일과 이 브라우저에 저장한 글을 삭제할까요?`)) return;
       try {
         localStorage.setItem(localFolderKey, JSON.stringify(folders.filter(item => item.id.startsWith('local-') && item.id !== folder.id)));
+        const posts = JSON.parse(localStorage.getItem('knights-frontier-posts') || '[]');
+        localStorage.setItem('knights-frontier-posts', JSON.stringify(Array.isArray(posts) ? posts.filter(post => post.folder !== folder.id) : []));
         folders.splice(index, 1);
         section.remove();
+        layoutStack();
       } catch {
-        remove.textContent = '삭제하지 못했습니다. 저장 공간을 확인해 주세요.';
+        alert('삭제하지 못했습니다. 브라우저 저장 공간을 확인해 주세요.');
       }
     });
-    section.querySelector('.folder-body').append(remove);
+    section.querySelector('.folder-heading').append(remove);
   }
   return section;
 }
 
-if (collection && template) {
+if (collection && stack && template) {
   const fragment = document.createDocumentFragment();
   folders.forEach(folder => fragment.append(renderFolder(folder)));
   template.replaceWith(fragment);
+  layoutStack();
+  window.addEventListener('resize', layoutStack);
 
   const dialog = document.querySelector('#folder-dialog');
   const form = document.querySelector('#folder-form');
@@ -93,7 +126,8 @@ if (collection && template) {
     }
     folders.push(folder);
     const section = renderFolder(folder);
-    collection.append(section);
+    stack.append(section);
+    layoutStack();
     dialog.close();
     section.querySelector('.folder-tab').focus();
     section.scrollIntoView({ block: 'center', behavior: 'smooth' });

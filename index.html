@@ -8,8 +8,8 @@
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="theme.css">
   <link rel="stylesheet" href="visual.css">
-  <link rel="stylesheet" href="folders.css?v=16">
-  <link rel="stylesheet" href="polish.css?v=1">
+  <link rel="stylesheet" href="folders.css?v=17">
+  <link rel="stylesheet" href="polish.css?v=2">
 </head>
 <body>
   <header class="site-header">
@@ -44,6 +44,7 @@
       <button class="add-folder-button" type="button" id="add-folder-button"><span aria-hidden="true">＋</span> 파일 추가</button>
     </div>
     <p class="folder-storage-note">추가한 파일은 현재 브라우저에 저장됩니다.</p>
+    <div id="folder-stack" class="folder-stack">
     <section class="categories folder-section" data-folder-template>
       <h2 class="folder-heading"><button class="folder-tab" type="button" aria-expanded="false" aria-controls="folder-content-template">Knights Frontier 3</button></h2>
       <div class="folder-body"><div class="category-grid" id="folder-content-template" hidden>
@@ -55,6 +56,7 @@
         <a class="category-card" href="category.html?topic=challenge"><span class="card-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M15 7h18v13c0 7-4 12-9 12s-9-5-9-12V7Zm0 4H7v7c0 5 3 8 9 8m17-15h8v7c0 5-3 8-9 8M24 32v7m-9 3h18"/></svg></span><h3>공모전/자격증</h3></a>
       </div></div>
     </section>
+    </div>
     </div>
 
     <dialog id="folder-dialog" class="folder-dialog" aria-labelledby="folder-dialog-title">
@@ -71,6 +73,6 @@
 
   </main>
   <footer class="site-footer"><span>기록의 전선.</span><span>Learn · Build · Record</span></footer>
-  <script src="folders.js?v=16"></script>
+  <script src="folders.js?v=17"></script>
 </body>
 </html>

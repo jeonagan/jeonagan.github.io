@@ -1,0 +1,26 @@
+.category-page{min-height:70vh;padding-top:105px;padding-bottom:120px}
+.category-head{display:flex;align-items:end;justify-content:space-between;gap:30px}
+.category-head h1{font-size:clamp(2.9rem,6vw,5rem);letter-spacing:-.06em;margin:18px 0}
+.category-head p{color:#b3c8d6;font-size:1.08rem;margin:0}
+.category-page .folder-storage-note{margin:18px 0 50px}
+.post-list{display:grid;gap:16px}
+.post-card{border:1px solid #365e76;border-radius:14px;background:linear-gradient(145deg,#17384e,#102638);overflow:hidden}
+.post-toggle{width:100%;display:flex;align-items:center;justify-content:space-between;gap:22px;border:0;background:transparent;color:#eff9ff;text-align:left;padding:23px 27px;font:inherit;cursor:pointer}
+.post-toggle strong{font-size:1.25rem}
+.post-toggle small{color:#96b6c9;font-size:.82rem}
+.post-card.is-open .post-toggle{border-bottom:1px solid #3f6880}
+.post-content{padding:23px 27px 28px}
+.post-content[hidden]{display:none}
+.post-content p{white-space:pre-wrap;line-height:1.85;color:#d5e7f0;margin:0 0 30px}
+.post-actions{display:flex;gap:12px}
+.post-actions button{border:1px solid #5a8cad;border-radius:8px;background:#1b4862;color:#e4f5fd;padding:9px 14px;font:inherit;cursor:pointer}
+.post-actions button:hover{background:#286180}
+.empty-state{border:1px dashed #426a83;border-radius:14px;background:#102638;padding:42px;color:#b3c8d6}
+.empty-state[hidden]{display:none}
+.post-dialog{width:min(94vw,650px)}
+.post-dialog label:not(:first-of-type){margin-top:21px}
+.post-dialog textarea{resize:vertical;min-height:200px;border:1px solid #527b93;border-radius:9px;background:#091b29;color:#f3fbff;padding:15px 16px;font:inherit;line-height:1.6}
+.post-dialog textarea:focus{outline:2px solid #87d0ef;outline-offset:2px}
+.post-dialog .dialog-error{margin-top:15px}
+.post-dialog .dialog-submit{margin-top:24px}
+@media(max-width:650px){.category-page{padding-top:65px}.category-head{align-items:start;flex-direction:column}.category-page .folder-storage-note{margin-bottom:35px}.post-toggle{padding:20px}.post-content{padding:20px}}
