@@ -1,0 +1,50 @@
+:root{--ink:#080d14;--blue:#86d3f2;--muted:#a5bdcc}
+body{background:radial-gradient(circle at 86% 3%,#102337 0,transparent 35%),#080d14}
+.site-header{position:relative;padding-top:32px;padding-bottom:31px;border-bottom:1px solid #294558}
+.site-header::after{content:"";position:absolute;bottom:-1px;left:32px;width:80px;height:2px;background:#83d1f1}
+.brand{font-size:1.45rem;letter-spacing:-.045em}
+.site-header nav a{transition:color .2s ease}
+.hero{position:relative;min-height:650px}
+.hero::after{content:"";position:absolute;left:32px;right:32px;bottom:0;height:1px;background:linear-gradient(90deg,#5599bf,transparent 75%)}
+.hero-kicker{color:#85c9ec;letter-spacing:.24em;font-size:.76rem;font-weight:800}
+.hero h1{margin-top:22px}
+.hero-copy .lead{max-width:505px}
+.about{display:grid;grid-template-columns:1fr 270px;gap:50px;align-items:center;border-top:0;padding-top:105px;padding-bottom:96px}
+.about h2{margin-bottom:26px}
+.about-copy>p:last-child{max-width:610px;color:#b5c4d0;line-height:1.9;font-size:1.05rem}
+.about-mark{min-height:260px;border:1px solid #365d76;border-radius:16px;background:linear-gradient(145deg,#16364a,#0c1b29);padding:25px 28px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:inset 0 1px 0 #96d8f030,0 22px 50px #0005}
+.about-mark span{font-size:.76rem;color:#8fc7e4;letter-spacing:.23em;font-weight:700}
+.about-mark strong{font-size:1.8rem;line-height:1.35;color:#eaf6fd}
+.about-mark i{display:block;width:75px;height:2px;background:#8bd4ef}
+.collections{padding-top:85px}
+.collection-intro{display:flex;align-items:end;justify-content:space-between;gap:26px;margin-bottom:14px}
+.collection-intro h2{font-size:clamp(2.7rem,5vw,4rem);letter-spacing:-.06em;margin:10px 0 14px}
+.collection-intro p:last-child{color:#a8bdcb;line-height:1.6;margin:0}
+.add-folder-button{display:inline-flex;align-items:center;gap:7px;white-space:nowrap;border:1px solid #74b8db;border-radius:11px;background:#17394f;color:#eff9ff;padding:13px 19px;font:700 1rem Arial,"Apple SD Gothic Neo",sans-serif;cursor:pointer;box-shadow:inset 0 1px 0 #a2e5ff36,0 10px 25px #0005;transition:background .2s ease,transform .2s ease}
+.add-folder-button:hover{background:#245b7b;transform:translateY(-2px)}
+.add-folder-button:focus-visible,.dialog-close:focus-visible,.dialog-submit:focus-visible,.folder-remove:focus-visible{outline:2px solid #b5e8ff;outline-offset:4px}
+.add-folder-button span{font-size:1.45rem;font-weight:400;line-height:.6}
+.folder-storage-note{font-size:.82rem;color:#7896a9;margin:0 0 105px}
+.folder-section .folder-tab{letter-spacing:-.02em}
+.folder-section .folder-body{box-shadow:inset 0 1px 0 #e3f8ff16,0 28px 64px #0008}
+.folder-remove{display:none;margin:28px 0 0 auto;border:0;background:transparent;color:#9fbccc;text-decoration:underline;text-underline-offset:4px;cursor:pointer;font:inherit;font-size:.8rem}
+.folder-section.is-open .folder-remove{display:block}
+.folder-dialog{width:min(92vw,490px);padding:30px;border:1px solid #72b8db;border-radius:17px;background:#10283a;color:#eaf6fd;box-shadow:0 32px 100px #000b}
+.folder-dialog::backdrop{background:#02070cbd;backdrop-filter:blur(4px)}
+.folder-dialog form{display:flex;flex-direction:column}
+.dialog-top{display:flex;align-items:center;justify-content:space-between}
+.dialog-top .section-label{margin:0}
+.dialog-close{border:0;background:transparent;color:#c6e5f3;font-size:2rem;line-height:1;cursor:pointer}
+.folder-dialog h2{font-size:2rem;margin:17px 0 30px}
+.folder-dialog label{font-weight:700;margin-bottom:10px}
+.folder-dialog input{width:100%;padding:15px 16px;border:1px solid #527b93;border-radius:9px;background:#091b29;color:#f3fbff;font:inherit;font-size:1rem}
+.folder-dialog input:focus{outline:2px solid #87d0ef;outline-offset:2px}
+.dialog-note{font-size:.85rem;line-height:1.6;color:#a5becc;margin:18px 0 22px}
+.dialog-note code{font-size:.9em;color:#b7dded}
+.dialog-error{color:#ffc4ba;font-size:.9rem;margin:0 0 14px}
+.dialog-submit{align-self:flex-end;border:0;border-radius:9px;padding:12px 20px;background:#8bd6ef;color:#061521;font:700 1rem Arial,"Apple SD Gothic Neo",sans-serif;cursor:pointer}
+.dialog-submit:hover{background:#b6e9f8}
+.site-footer{max-width:1200px;margin:auto;border-top:1px solid #294558;padding:28px 32px 38px;display:flex;justify-content:space-between;gap:20px;color:#7fa2b6;font-size:.85rem}
+.site-footer span:first-child{color:#d9eef7;font-weight:700}
+@media(max-width:800px){.about{grid-template-columns:1fr}.about-mark{min-height:190px;max-width:400px}}
+@media(max-width:560px){.hero{min-height:0}.hero-kicker{font-size:.64rem}.about{padding-top:65px;padding-bottom:65px}.collections{padding-top:60px}.collection-intro{align-items:start;flex-direction:column}.collection-intro h2{font-size:2.7rem}.folder-storage-note{margin-top:18px;margin-bottom:95px}.site-footer{padding-left:22px;padding-right:22px}.folder-dialog{padding:23px}}

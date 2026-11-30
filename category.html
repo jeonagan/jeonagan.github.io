@@ -4,7 +4,7 @@
 <body>
   <header class="site-header"><a class="brand" href="index.html">기록의 전선<span>.</span></a><nav aria-label="주 메뉴"><a href="index.html#about">소개</a><a href="index.html#collections">기록 폴더</a></nav></header>
   <main class="section-wrap category-page"><p class="section-label" id="folder-title">기록 폴더</p><h1 id="category-title">카테고리</h1><p id="category-description">이 주제의 기록이 이곳에 모입니다.</p><div class="empty-state">아직 게시한 글이 없습니다. 첫 기록을 기다리고 있어요.</div><a class="text-link" id="back-to-folder" href="index.html#collections">폴더로 돌아가기</a></main>
-  <script src="folders.js"></script>
+  <script src="folders.js?v=16"></script>
   <script>
     const topics = {development:['개발','만들고 개선하며 배운 것'],ctf:['CTF/Wargame','문제를 풀며 남긴 사고 과정'],bounty:['Bug Bounty','취약점을 탐구한 기록'],writing:['블로그/기술문서','지식을 정리한 글과 문서'],research:['논문/컨퍼런스','새로운 관점을 만난 자리'],challenge:['공모전/자격증','도전과 준비의 과정']};
     const topic = topics[new URLSearchParams(location.search).get('topic')];

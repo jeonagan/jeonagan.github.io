@@ -8,7 +8,8 @@
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="theme.css">
   <link rel="stylesheet" href="visual.css">
-  <link rel="stylesheet" href="folders.css?v=15">
+  <link rel="stylesheet" href="folders.css?v=16">
+  <link rel="stylesheet" href="polish.css?v=1">
 </head>
 <body>
   <header class="site-header">
@@ -22,6 +23,7 @@
   <main id="home">
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-copy">
+        <p class="hero-kicker">KNIGHTS FRONTIER · FIELD NOTES</p>
         <h1 id="hero-title">배운 것을<br><em>기록으로</em> 남깁니다.</h1>
         <p class="lead">개발과 보안을 공부하며 만난 문제, 시도, 깨달음을 차곡차곡 모으는 공간입니다.</p>
         <a class="button" href="#collections">기록 둘러보기</a>
@@ -30,13 +32,18 @@
     </section>
 
     <section id="about" class="about section-wrap">
-      <p class="section-label">ABOUT</p>
+      <div class="about-copy"><p class="section-label">ABOUT THE ARCHIVE</p>
       <h2>작은 기록이 쌓여<br>다음 도전의 지도가 됩니다.</h2>
-      <p>이 블로그는 학습 과정과 활동을 꾸준히 정리하기 위한 개인 공간입니다. 자기소개와 연락처는 블로그 주인이 직접 채울 수 있도록 열어 두었습니다.</p>
-      <div class="profile-note"><strong>자기소개를 입력해 주세요</strong><span><code>docs/index.html</code>의 소개 문구를 자신의 이야기로 바꿔 주세요.</span></div>
+      <p>개발과 보안을 공부하며 시도한 것들을 기록합니다. 해결한 과정과 새롭게 알게 된 내용을 주제별 파일에 모아 둡니다.</p></div>
+      <div class="about-mark" aria-hidden="true"><span>01</span><strong>배우고<br>시도하고<br>기록하기</strong><i></i></div>
     </section>
 
     <div id="collections" class="collections section-wrap">
+    <div class="collection-intro">
+      <div><p class="section-label">THE ARCHIVE</p><h2>기록 서랍</h2><p>파일 제목을 누르면 안에 담긴 여섯 가지 기록이 펼쳐집니다.</p></div>
+      <button class="add-folder-button" type="button" id="add-folder-button"><span aria-hidden="true">＋</span> 파일 추가</button>
+    </div>
+    <p class="folder-storage-note">추가한 파일은 현재 브라우저에 저장됩니다.</p>
     <section class="categories folder-section" data-folder-template>
       <h2 class="folder-heading"><button class="folder-tab" type="button" aria-expanded="false" aria-controls="folder-content-template">Knights Frontier 3</button></h2>
       <div class="folder-body"><div class="category-grid" id="folder-content-template" hidden>
@@ -50,7 +57,20 @@
     </section>
     </div>
 
+    <dialog id="folder-dialog" class="folder-dialog" aria-labelledby="folder-dialog-title">
+      <form id="folder-form" method="dialog">
+        <div class="dialog-top"><p class="section-label">NEW FILE</p><button type="button" class="dialog-close" id="folder-dialog-close" aria-label="닫기">×</button></div>
+        <h2 id="folder-dialog-title">새 파일 만들기</h2>
+        <label for="folder-name">파일 제목</label>
+        <input id="folder-name" name="folder-name" type="text" maxlength="48" required placeholder="예: 새 프로젝트">
+        <p class="dialog-note">이 브라우저에 저장됩니다. 공개 블로그에 반영하려면 GitHub 저장소의 <code>folders.js</code>에도 추가해야 합니다.</p>
+        <p class="dialog-error" id="folder-error" role="alert" hidden></p>
+        <button class="dialog-submit" type="submit">파일 만들기</button>
+      </form>
+    </dialog>
+
   </main>
-  <script src="folders.js?v=15"></script>
+  <footer class="site-footer"><span>기록의 전선.</span><span>Learn · Build · Record</span></footer>
+  <script src="folders.js?v=16"></script>
 </body>
 </html>
