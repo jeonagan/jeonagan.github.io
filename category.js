@@ -6,21 +6,15 @@ const topics = {
   research: ['논문/컨퍼런스', '새로운 관점을 만난 자리'],
   challenge: ['공모전/자격증', '도전과 준비의 과정'],
 };
+
 const params = new URLSearchParams(location.search);
 const topicId = params.get('topic');
 const folderId = params.get('folder') || 'knights-frontier-3';
 const topic = topics[topicId];
 const category = getCategories(folderId).find(item => item.id === topicId);
 const folder = folders.find(item => item.id === folderId);
-const postKey = 'knights-frontier-posts';
 const list = document.querySelector('#post-list');
 const empty = document.querySelector('#empty-state');
-const dialog = document.querySelector('#post-dialog');
-const form = document.querySelector('#post-form');
-const titleInput = document.querySelector('#post-title');
-const bodyInput = document.querySelector('#post-body');
-const error = document.querySelector('#post-error');
-let editingId = null;
 
 if (category) {
   const categoryName = category.title;
@@ -33,97 +27,22 @@ if (folder) {
   document.querySelector('#back-to-folder').href = `index.html#${folder.id}`;
 }
 
-function readPosts() {
-  try {
-    const value = JSON.parse(localStorage.getItem(postKey) || '[]');
-    return Array.isArray(value) ? value.filter(item => item && typeof item.id === 'string' && typeof item.title === 'string' && typeof item.body === 'string') : [];
-  } catch {
-    return [];
-  }
+const posts = (typeof publishedPosts === 'undefined' ? [] : publishedPosts)
+  .filter(post => post.folder === folderId && post.topic === topicId && /^https:\/\//.test(post.url));
+empty.hidden = posts.length > 0;
+for (const post of posts) {
+  const card = document.createElement('a');
+  card.className = 'post-card published-post';
+  card.href = post.url;
+  card.target = '_blank';
+  card.rel = 'noopener noreferrer';
+  const heading = document.createElement('h2');
+  heading.textContent = post.title;
+  const summary = document.createElement('p');
+  summary.textContent = post.summary;
+  const action = document.createElement('span');
+  action.className = 'post-link-label';
+  action.textContent = '전체 학습 기록 보기 ↗';
+  card.append(heading, summary, action);
+  list.append(card);
 }
-function savePosts(posts) {
-  try {
-    localStorage.setItem(postKey, JSON.stringify(posts));
-    return true;
-  } catch {
-    error.textContent = '브라우저 저장 공간에 글을 저장하지 못했습니다.';
-    error.hidden = false;
-    return false;
-  }
-}
-function renderPosts() {
-  list.replaceChildren();
-  const posts = readPosts().filter(item => item.folder === folderId && item.topic === topicId);
-  empty.hidden = posts.length > 0;
-  posts.forEach(post => {
-    const card = document.createElement('article');
-    card.className = 'post-card';
-    const toggle = document.createElement('button');
-    toggle.type = 'button';
-    toggle.className = 'post-toggle';
-    toggle.setAttribute('aria-expanded', 'false');
-    const name = document.createElement('strong');
-    name.textContent = post.title;
-    const date = document.createElement('small');
-    date.textContent = post.date || '';
-    toggle.append(name, date);
-    const content = document.createElement('div');
-    content.className = 'post-content';
-    content.hidden = true;
-    const body = document.createElement('p');
-    body.textContent = post.body;
-    const actions = document.createElement('div');
-    actions.className = 'post-actions';
-    const edit = document.createElement('button');
-    edit.type = 'button';
-    edit.textContent = '수정';
-    edit.addEventListener('click', () => openEditor(post));
-    const remove = document.createElement('button');
-    remove.type = 'button';
-    remove.textContent = '삭제';
-    remove.addEventListener('click', () => {
-      if (!confirm(`“${post.title}” 글을 삭제할까요?`)) return;
-      if (savePosts(readPosts().filter(item => item.id !== post.id))) renderPosts();
-    });
-    actions.append(edit, remove);
-    content.append(body, actions);
-    toggle.addEventListener('click', () => {
-      content.hidden = !content.hidden;
-      toggle.setAttribute('aria-expanded', String(!content.hidden));
-      card.classList.toggle('is-open', !content.hidden);
-    });
-    card.append(toggle, content);
-    list.append(card);
-  });
-}
-function openEditor(post = null) {
-  editingId = post?.id || null;
-  form.reset();
-  error.hidden = true;
-  document.querySelector('#post-dialog-title').textContent = post ? '글 수정' : '글 추가';
-  titleInput.value = post?.title || '';
-  bodyInput.value = post?.body || '';
-  dialog.showModal();
-  titleInput.focus();
-}
-
-document.querySelector('#add-post').addEventListener('click', () => openEditor());
-document.querySelector('#post-dialog-close').addEventListener('click', () => dialog.close());
-form.addEventListener('submit', event => {
-  event.preventDefault();
-  const title = titleInput.value.trim();
-  const body = bodyInput.value.trim();
-  if (!title || !body) return;
-  const posts = readPosts();
-  const existing = posts.find(item => item.id === editingId);
-  if (existing) {
-    existing.title = title;
-    existing.body = body;
-  } else {
-    posts.unshift({ id: `post-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}`, folder: folderId, topic: topicId, title, body, date: new Date().toLocaleDateString('ko-KR') });
-  }
-  if (!savePosts(posts)) return;
-  dialog.close();
-  renderPosts();
-});
-renderPosts();
