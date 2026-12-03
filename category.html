@@ -14,13 +14,34 @@
   <header class="site-header"><a class="brand" href="index.html">기록의 전선<span>.</span></a><nav aria-label="주 메뉴"><a href="index.html#collections">기록 서랍</a></nav></header>
   <main class="section-wrap category-page">
     <p class="section-label" id="folder-title">기록 서랍</p>
-    <div class="category-head"><div><h1 id="category-title">카테고리</h1><p id="category-description"></p></div></div>
+    <div class="category-head"><div><h1 id="category-title">카테고리</h1><p id="category-description"></p></div><button id="add-post" class="add-folder-button" type="button"><span aria-hidden="true">＋</span> 글 추가</button></div>
     <div id="post-list" class="post-list" aria-live="polite"></div>
     <div class="empty-state" id="empty-state">아직 공개된 기록이 없습니다.</div>
     <a class="text-link" id="back-to-folder" href="index.html#collections">서랍으로 돌아가기</a>
   </main>
+  <dialog id="post-dialog" class="folder-dialog post-dialog" aria-labelledby="post-dialog-title">
+    <form id="post-form">
+      <div class="dialog-top"><p class="section-label">PUBLIC NOTE</p><button class="dialog-close" type="button" id="post-dialog-close" aria-label="닫기">×</button></div>
+      <h2 id="post-dialog-title">글 추가</h2>
+      <div id="login-fields">
+        <p>공개 글을 추가하려면 관리자 계정으로 로그인하세요.</p>
+        <label for="admin-email">이메일</label><input id="admin-email" type="email" autocomplete="username">
+        <label for="admin-password">비밀번호</label><input id="admin-password" type="password" autocomplete="current-password">
+        <button class="dialog-submit" id="admin-login" type="button">로그인</button>
+      </div>
+      <div id="post-fields" hidden>
+        <label for="post-title">제목</label><input id="post-title" type="text" maxlength="100" required placeholder="기록 제목">
+        <label for="post-summary">소개</label><textarea id="post-summary" rows="3" maxlength="300" required placeholder="어떤 기록인지 짧게 적어 주세요."></textarea>
+        <label for="post-url">공개 노션 주소</label><input id="post-url" type="url" required placeholder="https://...notion.site/...">
+        <button class="dialog-submit" id="post-save" type="submit">공개하기</button>
+        <button class="post-logout" id="admin-logout" type="button">로그아웃</button>
+      </div>
+      <p class="dialog-error" id="post-error" role="alert" hidden></p>
+    </form>
+  </dialog>
   <script src="folders.js?v=22"></script>
-  <script src="public-posts.js?v=1"></script>
-  <script src="category.js?v=4"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script src="category.js?v=5"></script>
 </body>
 </html>

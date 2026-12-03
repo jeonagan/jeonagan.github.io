@@ -15,6 +15,16 @@ const category = getCategories(folderId).find(item => item.id === topicId);
 const folder = folders.find(item => item.id === folderId);
 const list = document.querySelector('#post-list');
 const empty = document.querySelector('#empty-state');
+const dialog = document.querySelector('#post-dialog');
+const form = document.querySelector('#post-form');
+const errorBox = document.querySelector('#post-error');
+const loginFields = document.querySelector('#login-fields');
+const postFields = document.querySelector('#post-fields');
+const config = window.BLOG_SUPABASE || {};
+const configured = Boolean(config.url && config.publishableKey && window.supabase);
+const client = configured ? window.supabase.createClient(config.url, config.publishableKey) : null;
+let adminSignedIn = false;
+let editingId = null;
 
 if (category) {
   const categoryName = category.title;
@@ -27,22 +37,154 @@ if (folder) {
   document.querySelector('#back-to-folder').href = `index.html#${folder.id}`;
 }
 
-const posts = (typeof publishedPosts === 'undefined' ? [] : publishedPosts)
-  .filter(post => post.folder === folderId && post.topic === topicId && /^https:\/\//.test(post.url));
-empty.hidden = posts.length > 0;
-for (const post of posts) {
-  const card = document.createElement('a');
-  card.className = 'post-card published-post';
-  card.href = post.url;
-  card.target = '_blank';
-  card.rel = 'noopener noreferrer';
-  const heading = document.createElement('h2');
-  heading.textContent = post.title;
-  const summary = document.createElement('p');
-  summary.textContent = post.summary;
-  const action = document.createElement('span');
-  action.className = 'post-link-label';
-  action.textContent = '전체 학습 기록 보기 ↗';
-  card.append(heading, summary, action);
-  list.append(card);
+function showError(message) {
+  errorBox.textContent = message;
+  errorBox.hidden = !message;
+}
+
+function notionUrl(value) {
+  try {
+    const url = new URL(value);
+    const host = url.hostname.toLowerCase();
+    return url.protocol === 'https:' && (host === 'notion.site' || host.endsWith('.notion.site') || host === 'notion.so' || host.endsWith('.notion.so'));
+  } catch {
+    return false;
+  }
+}
+
+function renderPosts(posts) {
+  list.replaceChildren();
+  empty.hidden = posts.length > 0;
+  for (const post of posts) {
+    const card = document.createElement('article');
+    card.className = 'post-card published-post';
+    const link = document.createElement('a');
+    link.className = 'post-card-link';
+    link.href = post.url;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    const heading = document.createElement('h2');
+    heading.textContent = post.title;
+    const summary = document.createElement('p');
+    summary.textContent = post.summary;
+    const action = document.createElement('span');
+    action.className = 'post-link-label';
+    action.textContent = '전체 학습 기록 보기 ↗';
+    link.append(heading, summary, action);
+    card.append(link);
+    if (adminSignedIn) {
+      const controls = document.createElement('div');
+      controls.className = 'post-actions';
+      const edit = document.createElement('button');
+      edit.type = 'button';
+      edit.textContent = '수정';
+      edit.addEventListener('click', () => openEditor(post));
+      const remove = document.createElement('button');
+      remove.type = 'button';
+      remove.textContent = '삭제';
+      remove.addEventListener('click', async () => {
+        if (!confirm(`“${post.title}” 글을 삭제할까요?`)) return;
+        const { error } = await client.from('blog_posts').delete().eq('id', post.id);
+        if (error) alert('삭제하지 못했습니다. 다시 시도해 주세요.');
+        else loadPosts();
+      });
+      controls.append(edit, remove);
+      card.append(controls);
+    }
+    list.append(card);
+  }
+}
+
+async function loadPosts() {
+  if (!configured) return;
+  const { data, error } = await client.from('blog_posts')
+    .select('id,title,summary,url,created_at')
+    .eq('folder', folderId).eq('topic', topicId)
+    .order('created_at', { ascending: false });
+  if (error) {
+    empty.textContent = '글을 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.';
+    empty.hidden = false;
+    return;
+  }
+  renderPosts(data || []);
+}
+
+async function refreshAdmin() {
+  if (!configured) return;
+  const { data } = await client.auth.getUser();
+  const { data: admin } = data.user
+    ? await client.from('blog_admins').select('user_id').eq('user_id', data.user.id).maybeSingle()
+    : { data: null };
+  adminSignedIn = Boolean(admin);
+  loginFields.hidden = adminSignedIn;
+  postFields.hidden = !adminSignedIn;
+}
+
+function openEditor(post = null) {
+  editingId = post?.id || null;
+  form.reset();
+  showError('');
+  document.querySelector('#post-dialog-title').textContent = post ? '글 수정' : '글 추가';
+  document.querySelector('#post-save').textContent = post ? '수정하기' : '공개하기';
+  document.querySelector('#post-title').value = post?.title || '';
+  document.querySelector('#post-summary').value = post?.summary || '';
+  document.querySelector('#post-url').value = post?.url || '';
+  loginFields.hidden = adminSignedIn;
+  postFields.hidden = !adminSignedIn;
+  dialog.showModal();
+}
+
+document.querySelector('#add-post').addEventListener('click', async () => {
+  if (!configured) {
+    alert('공개 글 저장소를 연결하는 중입니다. 설정이 완료되면 이 버튼으로 글을 추가할 수 있습니다.');
+    return;
+  }
+  await refreshAdmin();
+  openEditor();
+});
+document.querySelector('#post-dialog-close').addEventListener('click', () => dialog.close());
+document.querySelector('#admin-login').addEventListener('click', async () => {
+  showError('');
+  const email = document.querySelector('#admin-email').value.trim();
+  const password = document.querySelector('#admin-password').value;
+  const { error } = await client.auth.signInWithPassword({ email, password });
+  if (error) return showError('로그인 정보를 확인해 주세요.');
+  await refreshAdmin();
+  if (!adminSignedIn) {
+    await client.auth.signOut();
+    return showError('이 계정에는 글을 추가할 권한이 없습니다.');
+  }
+  showError('');
+  loadPosts();
+});
+document.querySelector('#admin-logout').addEventListener('click', async () => {
+  await client.auth.signOut();
+  adminSignedIn = false;
+  dialog.close();
+  loadPosts();
+});
+form.addEventListener('submit', async event => {
+  event.preventDefault();
+  if (!adminSignedIn) return showError('관리자 로그인이 필요합니다.');
+  const title = document.querySelector('#post-title').value.trim();
+  const summary = document.querySelector('#post-summary').value.trim();
+  const url = document.querySelector('#post-url').value.trim();
+  if (!title || !summary || !notionUrl(url)) return showError('제목, 소개, 공개 노션 주소를 확인해 주세요.');
+  const saveButton = document.querySelector('#post-save');
+  saveButton.disabled = true;
+  showError('');
+  const query = editingId
+    ? client.from('blog_posts').update({ title, summary, url }).eq('id', editingId)
+    : client.from('blog_posts').insert({ folder: folderId, topic: topicId, title, summary, url });
+  const { error } = await query;
+  saveButton.disabled = false;
+  if (error) return showError('저장하지 못했습니다. 권한과 입력값을 확인해 주세요.');
+  dialog.close();
+  loadPosts();
+});
+
+if (configured) {
+  refreshAdmin().then(loadPosts);
+} else {
+  empty.textContent = '아직 공개된 기록이 없습니다.';
 }
