@@ -70,7 +70,9 @@ function renderPosts(posts) {
     const action = document.createElement('span');
     action.className = 'post-link-label';
     action.textContent = '전체 학습 기록 보기 ↗';
-    link.append(heading, summary, action);
+    link.append(heading);
+    if (post.summary) link.append(summary);
+    link.append(action);
     card.append(link);
     if (adminSignedIn) {
       const controls = document.createElement('div');
@@ -169,7 +171,7 @@ form.addEventListener('submit', async event => {
   const title = document.querySelector('#post-title').value.trim();
   const summary = document.querySelector('#post-summary').value.trim();
   const url = document.querySelector('#post-url').value.trim();
-  if (!title || !summary || !notionUrl(url)) return showError('제목, 소개, 공개 노션 주소를 확인해 주세요.');
+  if (!title || !notionUrl(url)) return showError('제목과 공개 노션 주소를 확인해 주세요.');
   const saveButton = document.querySelector('#post-save');
   saveButton.disabled = true;
   showError('');
