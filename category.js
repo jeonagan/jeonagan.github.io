@@ -46,7 +46,11 @@ function notionUrl(value) {
   try {
     const url = new URL(value);
     const host = url.hostname.toLowerCase();
-    return url.protocol === 'https:' && (host === 'notion.site' || host.endsWith('.notion.site') || host === 'notion.so' || host.endsWith('.notion.so'));
+    return url.protocol === 'https:' && (
+      host === 'notion.site' || host.endsWith('.notion.site') ||
+      host === 'notion.so' || host.endsWith('.notion.so') ||
+      host === 'app.notion.com' || host === 'www.notion.com'
+    );
   } catch {
     return false;
   }
