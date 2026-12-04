@@ -3,23 +3,37 @@ const config = window.BLOG_SUPABASE || {};
 const status = document.querySelector('#post-status');
 
 async function loadPost() {
-  if (!/^\d+$/.test(id || '') || !config.url || !config.publishableKey || !window.supabase) {
-    status.textContent = '글을 찾을 수 없습니다.';
-    return;
-  }
+  let post;
 
-  const client = window.supabase.createClient(config.url, config.publishableKey);
-  const { data: post, error } = await client.from('blog_posts')
-    .select('title,summary,content,folder,topic,created_at')
-    .eq('id', id).maybeSingle();
-  if (error || !post || !post.content) {
-    status.textContent = '글을 찾을 수 없습니다.';
-    return;
+  if (id === 'time-complexity') {
+    post = {
+      title: '시간 복잡도 줄이기',
+      summary: '시간 복잡도와 점근 표기법, 정올 문제 8개의 단순 풀이와 개선 과정을 정리한 기록',
+      content: '@file:time-complexity-reduction.md',
+      folder: 'knights-frontier-3',
+      topic: 'development',
+      created_at: '2026-12-04T00:00:00+09:00',
+    };
+  } else {
+    if (!/^\d+$/.test(id || '') || !config.url || !config.publishableKey || !window.supabase) {
+      status.textContent = '글을 찾을 수 없습니다.';
+      return;
+    }
+
+    const client = window.supabase.createClient(config.url, config.publishableKey);
+    const result = await client.from('blog_posts')
+      .select('title,summary,content,folder,topic,created_at')
+      .eq('id', id).maybeSingle();
+    if (result.error || !result.data || !result.data.content) {
+      status.textContent = '글을 찾을 수 없습니다.';
+      return;
+    }
+    post = result.data;
   }
 
   // The first long-form article lives in the published site as Markdown.
   // Once edited through the admin form, the database copy takes precedence.
-  const staticArticle = id === '2' && post.content === '@file:time-complexity-reduction.md';
+  const staticArticle = id === '2' || post.content === '@file:time-complexity-reduction.md';
   if (staticArticle) {
     const response = await fetch('time-complexity-reduction.md');
     if (!response.ok) {

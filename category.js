@@ -28,6 +28,17 @@ const client = configured ? window.supabase.createClient(config.url, config.publ
 let adminSignedIn = false;
 let editingId = null;
 
+const staticPosts = folderId === 'knights-frontier-3' && topicId === 'development'
+  ? [{
+      id: 'time-complexity',
+      title: '시간 복잡도 줄이기',
+      summary: '시간 복잡도와 점근 표기법, 정올 문제 8개의 단순 풀이와 개선 과정을 정리한 기록',
+      content: '@file:time-complexity-reduction.md',
+      created_at: '2026-12-04T00:00:00+09:00',
+      static: true,
+    }]
+  : [];
+
 if (category) {
   const categoryName = category.title;
   document.title = `${categoryName} | 기록의 전선`;
@@ -97,7 +108,7 @@ function renderPosts(posts) {
     if (post.summary) link.append(summary);
     link.append(action);
     card.append(link);
-    if (adminSignedIn) {
+    if (adminSignedIn && !post.static) {
       const controls = document.createElement('div');
       controls.className = 'post-actions';
       const edit = document.createElement('button');
@@ -121,17 +132,25 @@ function renderPosts(posts) {
 }
 
 async function loadPosts() {
-  if (!configured) return;
+  if (!configured) {
+    renderPosts(staticPosts);
+    return;
+  }
   const { data, error } = await client.from('blog_posts')
     .select('id,title,summary,url,content,created_at')
     .eq('folder', folderId).eq('topic', topicId)
     .order('created_at', { ascending: false });
   if (error) {
-    empty.textContent = '글을 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.';
-    empty.hidden = false;
+    renderPosts(staticPosts);
     return;
   }
-  renderPosts(data || []);
+  const posts = data || [];
+  const hasStaticArticle = posts.some(post =>
+    String(post.id) === '2' ||
+    post.content === '@file:time-complexity-reduction.md' ||
+    post.title.includes('시간 복잡도 줄이기')
+  );
+  renderPosts(hasStaticArticle ? posts : [...staticPosts, ...posts]);
 }
 
 async function refreshAdmin() {
@@ -219,5 +238,5 @@ form.addEventListener('submit', async event => {
 if (configured) {
   refreshAdmin().then(loadPosts);
 } else {
-  empty.textContent = '아직 공개된 기록이 없습니다.';
+  loadPosts();
 }
