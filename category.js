@@ -145,7 +145,7 @@ async function refreshAdmin() {
   postFields.hidden = !adminSignedIn;
 }
 
-function openEditor(post = null) {
+async function openEditor(post = null) {
   editingId = post?.id || null;
   form.reset();
   showError('');
@@ -153,7 +153,10 @@ function openEditor(post = null) {
   document.querySelector('#post-save').textContent = post ? '수정하기' : '공개하기';
   document.querySelector('#post-title').value = post?.title || '';
   document.querySelector('#post-summary').value = post?.summary || '';
-  document.querySelector('#post-content').value = post?.content || '';
+  const content = post?.content === '@file:time-complexity-reduction.md'
+    ? await fetch('time-complexity-reduction.md').then(response => response.ok ? response.text() : '')
+    : post?.content || '';
+  document.querySelector('#post-content').value = content;
   document.querySelector('#post-url').value = post?.url || '';
   form.querySelector(`input[name="post-type"][value="${post?.content ? 'text' : post ? 'link' : 'text'}"]`).checked = true;
   showPostType();

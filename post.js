@@ -17,6 +17,18 @@ async function loadPost() {
     return;
   }
 
+  // The first long-form article lives in the published site as Markdown.
+  // Once edited through the admin form, the database copy takes precedence.
+  const staticArticle = id === '2' && post.content === '@file:time-complexity-reduction.md';
+  if (staticArticle) {
+    const response = await fetch('time-complexity-reduction.md');
+    if (!response.ok) {
+      status.textContent = '글을 불러오지 못했습니다.';
+      return;
+    }
+    post.content = await response.text();
+  }
+
   document.title = `${post.title} | 기록의 전선`;
   document.querySelector('#post-title').textContent = post.title;
   document.querySelector('#post-category').textContent = '개발 · Knights Frontier 3';
