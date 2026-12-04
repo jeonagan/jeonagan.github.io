@@ -20,6 +20,8 @@ const form = document.querySelector('#post-form');
 const errorBox = document.querySelector('#post-error');
 const loginFields = document.querySelector('#login-fields');
 const postFields = document.querySelector('#post-fields');
+const textFields = document.querySelector('#post-text-fields');
+const linkFields = document.querySelector('#post-link-fields');
 const config = window.BLOG_SUPABASE || {};
 const configured = Boolean(config.url && config.publishableKey && window.supabase);
 const client = configured ? window.supabase.createClient(config.url, config.publishableKey) : null;
@@ -56,6 +58,20 @@ function notionUrl(value) {
   }
 }
 
+function selectedType() {
+  return form.querySelector('input[name="post-type"]:checked').value;
+}
+
+function showPostType() {
+  const isText = selectedType() === 'text';
+  textFields.hidden = !isText;
+  linkFields.hidden = isText;
+  document.querySelector('#post-content').required = isText;
+  document.querySelector('#post-url').required = !isText;
+}
+
+form.querySelectorAll('input[name="post-type"]').forEach(input => input.addEventListener('change', showPostType));
+
 function renderPosts(posts) {
   list.replaceChildren();
   empty.hidden = posts.length > 0;
@@ -64,16 +80,19 @@ function renderPosts(posts) {
     card.className = 'post-card published-post';
     const link = document.createElement('a');
     link.className = 'post-card-link';
-    link.href = post.url;
-    link.target = '_blank';
-    link.rel = 'noopener noreferrer';
+    const isText = Boolean(post.content);
+    link.href = isText ? `post.html?id=${encodeURIComponent(post.id)}` : post.url;
+    if (!isText) {
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+    }
     const heading = document.createElement('h2');
     heading.textContent = post.title;
     const summary = document.createElement('p');
     summary.textContent = post.summary;
     const action = document.createElement('span');
     action.className = 'post-link-label';
-    action.textContent = '전체 학습 기록 보기 ↗';
+    action.textContent = isText ? '글 읽기 →' : '전체 학습 기록 보기 ↗';
     link.append(heading);
     if (post.summary) link.append(summary);
     link.append(action);
@@ -104,7 +123,7 @@ function renderPosts(posts) {
 async function loadPosts() {
   if (!configured) return;
   const { data, error } = await client.from('blog_posts')
-    .select('id,title,summary,url,created_at')
+    .select('id,title,summary,url,content,created_at')
     .eq('folder', folderId).eq('topic', topicId)
     .order('created_at', { ascending: false });
   if (error) {
@@ -134,7 +153,10 @@ function openEditor(post = null) {
   document.querySelector('#post-save').textContent = post ? '수정하기' : '공개하기';
   document.querySelector('#post-title').value = post?.title || '';
   document.querySelector('#post-summary').value = post?.summary || '';
+  document.querySelector('#post-content').value = post?.content || '';
   document.querySelector('#post-url').value = post?.url || '';
+  form.querySelector(`input[name="post-type"][value="${post?.content ? 'text' : post ? 'link' : 'text'}"]`).checked = true;
+  showPostType();
   loginFields.hidden = adminSignedIn;
   postFields.hidden = !adminSignedIn;
   dialog.showModal();
@@ -174,14 +196,16 @@ form.addEventListener('submit', async event => {
   if (!adminSignedIn) return showError('관리자 로그인이 필요합니다.');
   const title = document.querySelector('#post-title').value.trim();
   const summary = document.querySelector('#post-summary').value.trim();
-  const url = document.querySelector('#post-url').value.trim();
-  if (!title || !notionUrl(url)) return showError('제목과 공개 노션 주소를 확인해 주세요.');
+  const isText = selectedType() === 'text';
+  const content = isText ? document.querySelector('#post-content').value.trim() : '';
+  const url = isText ? '' : document.querySelector('#post-url').value.trim();
+  if (!title || (isText ? !content : !notionUrl(url))) return showError(isText ? '제목과 본문을 입력해 주세요.' : '제목과 공개 노션 주소를 확인해 주세요.');
   const saveButton = document.querySelector('#post-save');
   saveButton.disabled = true;
   showError('');
   const query = editingId
-    ? client.from('blog_posts').update({ title, summary, url }).eq('id', editingId)
-    : client.from('blog_posts').insert({ folder: folderId, topic: topicId, title, summary, url });
+    ? client.from('blog_posts').update({ title, summary, url, content }).eq('id', editingId)
+    : client.from('blog_posts').insert({ folder: folderId, topic: topicId, title, summary, url, content });
   const { error } = await query;
   saveButton.disabled = false;
   if (error) return showError('저장하지 못했습니다. 권한과 입력값을 확인해 주세요.');

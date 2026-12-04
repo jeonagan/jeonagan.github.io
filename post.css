@@ -1,0 +1,10 @@
+.post-page{max-width:920px;min-height:75vh;padding-top:90px;padding-bottom:130px}
+.post-back{display:inline-block;color:#9dd9ed;margin-bottom:70px}
+.post-back:hover{text-decoration:underline}
+.post-page h1{font-size:clamp(2.5rem,6vw,4.5rem);line-height:1.2;letter-spacing:-.055em;margin:24px 0}
+#post-summary{font-size:1.15rem;line-height:1.7;color:#b3c8d6;margin:0 0 24px}
+#post-date{color:#81a2b5;font-size:.9rem}
+.post-body{border-top:1px solid #355b71;margin-top:48px;padding-top:42px;color:#e2edf3;font-size:1.08rem;line-height:1.9;overflow-wrap:anywhere}
+.post-body p{white-space:pre-wrap;margin:0 0 1.5em}
+#post-status{color:#b3c8d6}
+@media(max-width:650px){.post-page{padding-top:55px}.post-back{margin-bottom:45px}.post-body{margin-top:35px;padding-top:30px}}
