@@ -44,6 +44,9 @@ async function loadPost() {
   }
   document.querySelector('#article').hidden = false;
   status.hidden = true;
+  if (window.MathJax?.startup?.promise) {
+    window.MathJax.startup.promise.then(() => window.MathJax.typesetPromise([body]));
+  }
 }
 
 loadPost();

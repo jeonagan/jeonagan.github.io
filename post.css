@@ -16,5 +16,6 @@
 .post-body th,.post-body td{border:1px solid #345a73;padding:9px 13px;text-align:left}
 .post-body th{background:#17394f}
 .post-body a{color:#8dd6f7;text-decoration:underline;text-underline-offset:3px}
+.post-body mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden}
 #post-status{color:#b3c8d6}
 @media(max-width:650px){.post-page{padding-top:55px}.post-back{margin-bottom:45px}.post-body{margin-top:35px;padding-top:30px}}
