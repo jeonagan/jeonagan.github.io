@@ -6,5 +6,15 @@
 #post-date{color:#81a2b5;font-size:.9rem}
 .post-body{border-top:1px solid #355b71;margin-top:48px;padding-top:42px;color:#e2edf3;font-size:1.08rem;line-height:1.9;overflow-wrap:anywhere}
 .post-body p{white-space:pre-wrap;margin:0 0 1.5em}
+.post-body h2,.post-body h3,.post-body h4{line-height:1.35;margin:2.1em 0 .8em;color:#edf5ff}
+.post-body h2{font-size:1.7rem;border-bottom:1px solid #29465a;padding-bottom:.4em}
+.post-body h3{font-size:1.35rem}
+.post-body h4{font-size:1.12rem}
+.post-body ul,.post-body ol{padding-left:1.6em;margin:0 0 1.5em}
+.post-body li{margin:.3em 0}
+.post-body table{border-collapse:collapse;display:block;overflow-x:auto;margin:1.5em 0;white-space:nowrap}
+.post-body th,.post-body td{border:1px solid #345a73;padding:9px 13px;text-align:left}
+.post-body th{background:#17394f}
+.post-body a{color:#8dd6f7;text-decoration:underline;text-underline-offset:3px}
 #post-status{color:#b3c8d6}
 @media(max-width:650px){.post-page{padding-top:55px}.post-back{margin-bottom:45px}.post-body{margin-top:35px;padding-top:30px}}
